@@ -1,0 +1,110 @@
+// Alunos: Yan, Pedro e Matheus
+// Professor: Alessandro
+// Matéria: Algoritmos
+// Data: 25/09/2025
+
+#include <stdio.h>
+#include <math.h>
+
+int main() {
+    int opcao;
+    float a, b, c, x, delta, x1, x2;
+
+    printf("--------------------------------------------\n");
+    printf("    MENU PRINCIPAL\n");
+    printf("1 - Equacao do 1o grau (ax + b = 0)\n");
+    printf("2 - Equacao do 2o grau (ax^2 + bx + c = 0)\n");
+    printf("3 - Sobre o programa\n");
+    printf("0 - Sair\n");
+    printf("--------------------------------------------\n");
+    printf("Escolha uma opcao: ");
+    scanf("%d", &opcao);
+
+    if (opcao == 1) {
+        printf("\n--- Resolver Equacao do 1o grau: ---\n");
+        printf("Forma: ax + b = 0\n");
+        printf("Digite o valor de a: ");
+        scanf("%f", &a);
+        printf("Digite o valor de b: ");
+        scanf("%f", &b);
+        
+            printf("\nEquacao informada: %.0f x %+0.f = 0\n", a, b);
+
+        if (a == 0) {
+            if (b == 0) {
+                printf("Todos os valores de x sao solucoes (equacao indeterminada).\n");
+            } else {
+                printf("Nenhum valor de x satisfaz a equacao (equacao impossivel).\n");
+            }
+        } else {
+             printf("\nPassos:\n");
+                printf("1) Escreva a equacao: (%.0f) x + (%.0f) = 0\n", a, b);
+                printf("2) Isolar o termo com x: (%.0f) x = - (%.0f)\n", a, b);
+                printf("3) Dividir ambos os lados por %.0f\n", a);
+                x = -b / a;
+                printf("4) Calculo: x = %.0f / %.0f = %.4f\n", -b, a, x);
+                printf("\nSolucao: x = %.4f\n", x);
+            }
+    }
+    else if (opcao == 2) {
+        printf("\n--- Equacao do 2o grau: ax^2 + bx + c = 0 ---\n");
+        printf("Digite o valor de a: ");
+        scanf("%f", &a);
+        printf("Digite o valor de b: ");
+        scanf("%f", &b);
+        printf("Digite o valor de c: ");
+        scanf("%f", &c);
+
+        if (a == 0) {
+            printf("\nSe a = 0, nao e equacao do 2o grau. Vira equacao do 1o grau.\n");
+            if (b == 0) {
+                if (c == 0)
+                    printf("Todos os valores de x sao solucoes (equacao indeterminada).\n");
+                else
+                    printf("Nenhum valor de x satisfaz a equacao (equacao impossivel).\n");
+            } else {
+                x = -c / b;
+                printf("Passo 1: bx + c = 0\n");
+                printf("Passo 2: %.2fx + %.2f = 0\n", b, c);
+                printf("Passo 3: x = -%.2f / %.2f\n", c, b);
+                printf("Resultado: x = %.2f\n", x);
+            }
+        } else {
+            printf("\nPasso 1: Calcular o discriminante (delta)\n");
+            printf("Delta = b^2 - 4ac\n");
+            delta = (b * b) - (4 * a * c);
+            printf("Delta = (%.2f)^2 - 4 * %.2f * %.2f = %.2f\n", b, a, c, delta);
+
+            if (delta < 0) {
+                printf("Nao existem raizes reais, pois Delta < 0.\n");
+            } else if (delta == 0) {
+                printf("\nDelta = 0, logo existe uma raiz real dupla.\n");
+                x1 = -b / (2 * a);
+                printf("x = -b / 2a = -%.2f / (2 * %.2f) = %.2f\n", b, a, x1);
+            } else {
+                printf("\nDelta > 0, logo existem duas raizes reais distintas.\n");
+                x1 = (-b + sqrt(delta)) / (2 * a);
+                x2 = (-b - sqrt(delta)) / (2 * a);
+
+                printf("x1 = (-b + sqrt(delta)) / 2a\n");
+                printf("x1 = (%.2f + sqrt(%.2f)) / (2 * %.2f) = %.2f\n", -b, delta, a, x1);
+
+                printf("x2 = (-b - sqrt(delta)) / 2a\n");
+                printf("x2 = (%.2f - sqrt(%.2f)) / (2 * %.2f) = %.2f\n", -b, delta, a, x2);
+            }
+        }
+    }
+    else if (opcao == 3) {
+       printf("\nProjeto criado por:\n");
+        printf("\nMatheus Yuji Waki Fukuda\n");
+         printf("Pedro Henrique Rocha\n");
+          printf("Yan Nicolas de Souza\n");
+    }
+    else if (opcao == 0){
+        printf("Saindo...\n");
+    }
+    else {
+            printf("Opcao invalida. Tente novamente.\n");
+}
+  return 0;
+}
